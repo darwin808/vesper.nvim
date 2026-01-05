@@ -12,23 +12,23 @@ M.colors = {
   bg3 = "#403d39", -- UI elements, active line
   bg4 = "#4a4743", -- subtle highlights
 
-  -- Foreground Layer (significantly muted for low contrast ~4:1)
-  fg0 = "#b8b0a6", -- brightest text (titles, headings only)
-  fg1 = "#a89f94", -- main text
-  fg2 = "#918981", -- secondary text (types, less important)
-  fg3 = "#7a736c", -- muted text (operators, punctuation)
-  fg4 = "#635d57", -- very muted (comments, line numbers)
+  -- Foreground Layer (readable but still warm ~6:1 contrast)
+  fg0 = "#d4c9bb", -- brightest text (titles, headings only)
+  fg1 = "#c4b9ab", -- main text (much brighter now)
+  fg2 = "#a89d8f", -- secondary text (types, less important)
+  fg3 = "#8c8275", -- muted text (operators, punctuation)
+  fg4 = "#6d6459", -- very muted (comments, line numbers)
 
-  -- ONLY 3 Accent Colors (ultra-desaturated)
+  -- ONLY 3 Accent Colors (visible but not harsh)
   -- These are the only colors that stand out - use sparingly
-  accent1 = "#7a9e8e", -- functions, links, info (muted teal)
-  accent2 = "#8a9a70", -- strings, additions, success (muted sage)
-  accent3 = "#a87a72", -- errors, deletions, warnings (muted coral)
+  accent1 = "#8ab8a8", -- functions, links, info (visible teal)
+  accent2 = "#a4b882", -- strings, additions, success (visible sage)
+  accent3 = "#c4908a", -- errors, deletions, warnings (visible coral)
 
-  -- Bright variants (for terminal only - still muted)
-  bright_accent1 = "#8aae9e",
-  bright_accent2 = "#9aaa80",
-  bright_accent3 = "#b88a82",
+  -- Bright variants (for terminal)
+  bright_accent1 = "#9ac8b8",
+  bright_accent2 = "#b4c892",
+  bright_accent3 = "#d4a09a",
 
   -- Special
   none = "NONE",
