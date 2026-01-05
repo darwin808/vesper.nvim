@@ -1,4 +1,5 @@
 -- Vesper base editor highlights
+-- Ultra-muted for marathon coding sessions
 
 local M = {}
 
@@ -26,15 +27,15 @@ function M.get(c, opts)
     NonText = { fg = c.bg4 },
     SpecialKey = { fg = c.bg4 },
     Whitespace = { fg = c.bg3 },
-    EndOfBuffer = { fg = c.bg3 },
+    EndOfBuffer = { fg = c.bg2 },
 
-    -- Search & Selection
+    -- Search & Selection (muted)
     Visual = { bg = c.bg3 },
     VisualNOS = { bg = c.bg3 },
-    Search = { fg = c.bg1, bg = c.yellow },
-    IncSearch = { fg = c.bg1, bg = c.orange },
-    CurSearch = { fg = c.bg1, bg = c.orange },
-    Substitute = { fg = c.bg1, bg = c.red },
+    Search = { fg = c.bg1, bg = c.fg2 },
+    IncSearch = { fg = c.bg1, bg = c.fg1 },
+    CurSearch = { fg = c.bg1, bg = c.fg1 },
+    Substitute = { fg = c.bg1, bg = c.accent3 },
 
     -- Popup Menu
     Pmenu = { fg = c.fg1, bg = c.bg0 },
@@ -51,40 +52,40 @@ function M.get(c, opts)
     WinBar = { fg = c.fg1, bg = transparent and c.none or c.bg1 },
     WinBarNC = { fg = c.fg4, bg = transparent and c.none or c.bg0 },
 
-    -- Messages
+    -- Messages (muted - only errors use accent)
     ModeMsg = { fg = c.fg1 },
-    MoreMsg = { fg = c.cyan },
-    Question = { fg = c.cyan },
-    WarningMsg = { fg = c.orange },
-    ErrorMsg = { fg = c.red },
+    MoreMsg = { fg = c.fg2 },
+    Question = { fg = c.fg2 },
+    WarningMsg = { fg = c.accent3 },
+    ErrorMsg = { fg = c.accent3 },
 
-    -- Diff
-    DiffAdd = { fg = c.green, bg = c.bg2 },
-    DiffChange = { fg = c.yellow, bg = c.bg2 },
-    DiffDelete = { fg = c.red, bg = c.bg2 },
-    DiffText = { fg = c.orange, bg = c.bg3 },
-    diffAdded = { fg = c.green },
-    diffChanged = { fg = c.yellow },
-    diffRemoved = { fg = c.red },
-    diffFile = { fg = c.cyan },
-    diffIndexLine = { fg = c.purple },
+    -- Diff (only add/delete use accents)
+    DiffAdd = { fg = c.accent2, bg = c.bg2 },
+    DiffChange = { fg = c.fg2, bg = c.bg2 },
+    DiffDelete = { fg = c.accent3, bg = c.bg2 },
+    DiffText = { fg = c.fg1, bg = c.bg3 },
+    diffAdded = { fg = c.accent2 },
+    diffChanged = { fg = c.fg2 },
+    diffRemoved = { fg = c.accent3 },
+    diffFile = { fg = c.fg2 },
+    diffIndexLine = { fg = c.fg2 },
     diffLine = { fg = c.fg3 },
 
-    -- Spell
-    SpellBad = { sp = c.red, undercurl = true },
-    SpellCap = { sp = c.yellow, undercurl = true },
-    SpellLocal = { sp = c.cyan, undercurl = true },
-    SpellRare = { sp = c.purple, undercurl = true },
+    -- Spell (very subtle)
+    SpellBad = { sp = c.accent3, undercurl = true },
+    SpellCap = { sp = c.fg2, undercurl = true },
+    SpellLocal = { sp = c.fg3, undercurl = true },
+    SpellRare = { sp = c.fg3, undercurl = true },
 
     -- Misc
-    Directory = { fg = c.cyan },
+    Directory = { fg = c.accent1 },
     Title = { fg = c.fg0 },
     Conceal = { fg = c.fg4 },
-    MatchParen = { fg = c.orange, bg = c.bg3 },
+    MatchParen = { fg = c.fg0, bg = c.bg4 },
     WildMenu = { fg = c.fg0, bg = c.bg3 },
     QuickFixLine = { bg = c.bg2 },
     debugPC = { bg = c.bg2 },
-    debugBreakpoint = { fg = c.red, bg = c.bg2 },
+    debugBreakpoint = { fg = c.accent3, bg = c.bg2 },
   }
 end
 

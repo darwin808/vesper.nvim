@@ -1,15 +1,24 @@
 # Vesper
 
-A warm, eye-friendly colorscheme for Neovim, optimized for all-day terminal use with reduced blue light.
+An ultra-muted, near-monochromatic colorscheme for Neovim, designed for 20+ hour coding sessions.
+
+## Philosophy
+
+Most colorschemes use 8+ accent colors. Your eyes constantly adjust between them, causing fatigue. Vesper uses **only 3 accent colors**:
+
+- **Teal** `#7a9e8e` - Functions (what you're calling)
+- **Sage** `#8a9a70` - Strings (what you're editing)
+- **Coral** `#a87a72` - Errors (what needs attention)
+
+Everything else is **monochromatic** - subtle luminance differences guide your eye without color-switching fatigue.
 
 ## Features
 
-- **Warm color palette** - Brown/amber undertones instead of harsh grays
-- **Reduced blue light** - Teal replaces blue where possible, minimizing eye strain
-- **Soft contrast** - ~5:1 contrast ratio (WCAG AA) for comfortable extended viewing
-- **Desaturated accents** - 20-30% less saturated than typical themes
-- **Transparent background** - Works beautifully with terminal transparency
-- **Comprehensive support** - Treesitter, LSP, and 20+ popular plugins
+- **Near-monochromatic** - Only 3 accent colors, everything else grayscale
+- **Low contrast (~4:1)** - Optimal for extended viewing, WCAG AA compliant
+- **Elevated background** - `#2d2a26` reduces pupil strain vs pure dark
+- **Warm undertones** - Brown base, zero blue light in UI
+- **Transparent background** - Works with terminal transparency
 
 ## Installation
 
@@ -28,18 +37,6 @@ A warm, eye-friendly colorscheme for Neovim, optimized for all-day terminal use 
 }
 ```
 
-### [packer.nvim](https://github.com/wbthomason/packer.nvim)
-
-```lua
-use {
-  "darwin808/vesper.nvim",
-  config = function()
-    require("vesper").setup()
-    vim.cmd.colorscheme("vesper")
-  end,
-}
-```
-
 ## Configuration
 
 ```lua
@@ -47,16 +44,10 @@ require("vesper").setup({
   transparent = true,       -- Enable transparent background (default: true)
   dim_inactive = true,      -- Dim inactive windows (default: true)
   terminal_colors = true,   -- Set terminal ANSI colors (default: true)
-  styles = {
-    comments = {},          -- No italic/bold (clean, uniform look)
-    keywords = {},
-  },
 })
 ```
 
 ## Lualine
-
-Vesper includes a matching lualine theme:
 
 ```lua
 require("lualine").setup({
@@ -68,87 +59,40 @@ require("lualine").setup({
 
 ## Terminal Themes
 
-Matching terminal themes are available in the `extras/` directory:
+Matching terminal themes in `extras/`:
 
 - **Alacritty**: `extras/alacritty/vesper.toml`
 - **Kitty**: `extras/kitty/vesper.conf`
 - **iTerm2**: `extras/iterm2/vesper.itermcolors`
 
-### Alacritty
+## The 3-Color System
 
-Add to your `alacritty.toml`:
+| Color | Hex       | Usage                    |
+|-------|-----------|--------------------------|
+| Teal  | `#7a9e8e` | Functions, methods, links |
+| Sage  | `#8a9a70` | Strings, git additions    |
+| Coral | `#a87a72` | Errors, warnings, deletions |
 
-```toml
-import = ["~/.config/alacritty/vesper.toml"]
-```
+Everything else uses grayscale from the foreground palette:
 
-### Kitty
+| Level | Hex       | Usage                    |
+|-------|-----------|--------------------------|
+| fg0   | `#b8b0a6` | Brightest (titles only)  |
+| fg1   | `#a89f94` | Main text                |
+| fg2   | `#918981` | Types, constants         |
+| fg3   | `#7a736c` | Operators, punctuation   |
+| fg4   | `#635d57` | Comments, line numbers   |
 
-Add to your `kitty.conf`:
+## Why This Works
 
-```
-include vesper.conf
-```
-
-### iTerm2
-
-1. Open iTerm2 Preferences
-2. Go to Profiles > Colors
-3. Click "Color Presets..." dropdown
-4. Select "Import..."
-5. Choose `vesper.itermcolors`
-
-## Palette
-
-| Color   | Hex       | Usage                           |
-|---------|-----------|----------------------------------|
-| bg0     | `#1a1816` | Deepest background              |
-| bg1     | `#24211e` | Main editor background          |
-| bg2     | `#2e2a27` | Selection, visual               |
-| bg3     | `#3a3530` | UI elements, line numbers       |
-| fg1     | `#d4c8b6` | Main text                       |
-| fg0     | `#e5d9c7` | Brightest text                  |
-| red     | `#c47067` | Errors, deletions               |
-| orange  | `#c98f5f` | Warnings, constants             |
-| yellow  | `#b8a560` | Types, classes                  |
-| green   | `#7fa65c` | Strings, additions              |
-| cyan    | `#6ba89a` | Functions (replaces blue)       |
-| blue    | `#7d9bab` | Keywords (very muted)           |
-| purple  | `#a689a8` | Special                         |
-| pink    | `#b8878f` | Punctuation, operators          |
-
-## Comparison with Gruvbox
-
-| Element    | Gruvbox     | Vesper      | Improvement              |
-|------------|-------------|-------------|--------------------------|
-| Background | `#282828`   | `#24211e`   | Warmer, less harsh       |
-| Foreground | `#ebdbb2`   | `#d4c8b6`   | Less contrast strain     |
-| Blue       | `#83a598`   | `#6ba89a`   | Less blue light (teal)   |
-| Yellow     | `#fabd2f`   | `#b8a560`   | No "color burn"          |
-| Red        | `#fb4934`   | `#c47067`   | Softer error viewing     |
+1. **Reduced eye adjustment** - Your eyes don't switch between 8 different hue receptors
+2. **Lower contrast** - `#a89f94` on `#2d2a26` is ~4:1 ratio (vs ~8:1 typical)
+3. **Warmer background** - Slightly lighter dark reduces pupil dilation fatigue
+4. **Strategic accents** - Color only where it matters: functions you call, strings you edit, errors you fix
 
 ## Plugin Support
 
-- [Treesitter](https://github.com/nvim-treesitter/nvim-treesitter)
-- [LSP Diagnostics](https://neovim.io/doc/user/lsp.html)
-- [Snacks.nvim](https://github.com/folke/snacks.nvim)
-- [Telescope](https://github.com/nvim-telescope/telescope.nvim)
-- [Gitsigns](https://github.com/lewis6991/gitsigns.nvim)
-- [Indent-blankline](https://github.com/lukas-reineke/indent-blankline.nvim)
-- [Trouble](https://github.com/folke/trouble.nvim)
-- [Flash](https://github.com/folke/flash.nvim)
-- [Todo-comments](https://github.com/folke/todo-comments.nvim)
-- [Noice](https://github.com/folke/noice.nvim)
-- [Bufferline](https://github.com/akinsho/bufferline.nvim)
-- [Lualine](https://github.com/nvim-lualine/lualine.nvim)
-- [Nvim-tree](https://github.com/nvim-tree/nvim-tree.lua)
-- [Neo-tree](https://github.com/nvim-neo-tree/neo-tree.nvim)
-- [Which-key](https://github.com/folke/which-key.nvim)
-- [Lazy](https://github.com/folke/lazy.nvim)
-- [Mason](https://github.com/williamboman/mason.nvim)
-- [Nvim-cmp](https://github.com/hrsh7th/nvim-cmp)
-- [Nvim-notify](https://github.com/rcarriga/nvim-notify)
-- [Mini.nvim](https://github.com/echasnovski/mini.nvim)
+Full support for: Treesitter, LSP, Snacks, Telescope, Gitsigns, Indent-blankline, Trouble, Flash, Todo-comments, Noice, Bufferline, Lualine, Nvim-tree, Neo-tree, Which-key, Lazy, Mason, Nvim-cmp, Nvim-notify, Mini.nvim
 
 ## License
 
