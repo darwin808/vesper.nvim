@@ -17,7 +17,7 @@ A warm, eye-friendly colorscheme for Neovim, optimized for all-day terminal use 
 
 ```lua
 {
-  "yourusername/vesper.nvim",
+  "darwin808/vesper.nvim",
   priority = 1000,
   config = function()
     require("vesper").setup({
@@ -32,7 +32,7 @@ A warm, eye-friendly colorscheme for Neovim, optimized for all-day terminal use 
 
 ```lua
 use {
-  "yourusername/vesper.nvim",
+  "darwin808/vesper.nvim",
   config = function()
     require("vesper").setup()
     vim.cmd.colorscheme("vesper")
