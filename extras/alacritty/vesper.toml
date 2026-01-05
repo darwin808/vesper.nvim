@@ -1,0 +1,46 @@
+# Vesper colorscheme for Alacritty
+# A warm, eye-friendly theme optimized for all-day terminal use
+
+[colors.primary]
+background = "#24211e"
+foreground = "#d4c8b6"
+
+[colors.cursor]
+cursor = "#d4c8b6"
+text = "#24211e"
+
+[colors.vi_mode_cursor]
+cursor = "#c98f5f"
+text = "#24211e"
+
+[colors.selection]
+background = "#3a3530"
+text = "#e5d9c7"
+
+[colors.search.matches]
+background = "#b8a560"
+foreground = "#24211e"
+
+[colors.search.focused_match]
+background = "#c98f5f"
+foreground = "#24211e"
+
+[colors.normal]
+black   = "#1a1816"
+red     = "#c47067"
+green   = "#7fa65c"
+yellow  = "#b8a560"
+blue    = "#7d9bab"
+magenta = "#a689a8"
+cyan    = "#6ba89a"
+white   = "#d4c8b6"
+
+[colors.bright]
+black   = "#6d645c"
+red     = "#d4807a"
+green   = "#8fb66c"
+yellow  = "#c8b570"
+blue    = "#8dabbb"
+magenta = "#b699b8"
+cyan    = "#7bb8aa"
+white   = "#e5d9c7"
